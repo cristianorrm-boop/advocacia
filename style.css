@@ -1337,10 +1337,6 @@ img {
         gap: var(--spacing-lg);
     }
 
-    .hero__image-circle {
-        max-width: 250px;
-    }
-
     .hero__buttons .button {
         width: 100%;
     }
@@ -1438,10 +1434,6 @@ img {
 
     .servicos__container {
         grid-template-columns: 1fr;
-    }
-
-    .hero__image-circle {
-        max-width: 220px;
     }
 
     .beneficio__item {
