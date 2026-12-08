@@ -106,6 +106,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: hidden;
 }
 
 body {
@@ -115,6 +116,19 @@ body {
     color: var(--gray-800);
     background-color: var(--white);
     overflow-x: hidden;
+    width: 100%;
+}
+
+/* Impede que itens de grid/flex estiquem a página além da tela */
+.hero__container > *,
+.sobre__container > *,
+.contato__container > *,
+.footer__container > *,
+.servicos__container > *,
+.destaques__container > *,
+.depoimentos__container > *,
+.galeria__grid > * {
+    min-width: 0;
 }
 
 /* ============================================ */
@@ -421,8 +435,10 @@ img {
 }
 
 .hero__image-circle {
-    width: 400px;
-    height: 400px;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    height: auto;
     border-radius: 50%;
     overflow: hidden;
     border: 5px solid var(--secondary-color);
@@ -1231,10 +1247,12 @@ img {
         order: -1;
     }
 
-    .hero__image-placeholder,
-    .sobre__image-placeholder {
-        width: 300px;
-        height: 300px;
+    .hero__image-circle {
+        max-width: 300px;
+    }
+
+    .sobre__image img {
+        height: 380px;
     }
 
     .hero__emoji,
@@ -1319,9 +1337,43 @@ img {
         gap: var(--spacing-lg);
     }
 
-    .hero__image-placeholder {
-        width: 250px;
-        height: 250px;
+    .hero__image-circle {
+        max-width: 250px;
+    }
+
+    .hero__buttons .button {
+        width: 100%;
+    }
+
+    .sobre__image img {
+        height: 300px;
+    }
+
+    .galeria__item {
+        height: 240px;
+    }
+
+    /* Animações laterais não empurram a página no celular */
+    [data-aos="fade-right"] {
+        transform: translateY(30px);
+    }
+
+    [data-aos="fade-right"].aos-animate {
+        transform: translateY(0);
+    }
+
+    .beneficio__item:hover {
+        transform: none;
+    }
+
+    .servico__card > h3,
+    .servico__card > p,
+    .servico__card > ul {
+        padding: 0 var(--spacing-lg);
+    }
+
+    .contato__detail-content p {
+        overflow-wrap: anywhere;
     }
 
     .hero__emoji {
@@ -1388,7 +1440,11 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .servico__card {
+    .hero__image-circle {
+        max-width: 220px;
+    }
+
+    .beneficio__item {
         padding: var(--spacing-lg);
     }
 
